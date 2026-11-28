@@ -1,242 +1,117 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-phosphor="green">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Spencer Stephen</title>
-    <link rel="stylesheet" href="./output.css" />
+    <meta name="description" content="Spencer Stephen, computer science student. I code things sometimes." />
+    <meta name="theme-color" content="#a8a089" />
+    <meta property="og:title" content="Spencer Stephen" />
+    <meta property="og:description" content="I code things sometimes." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23020904'/%3E%3Crect x='4' y='3' width='6' height='10' fill='%235cff8a'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-neutral-950 text-terminal">
-    <nav
-      class="z-10 fixed top-1/2 hover:top-16 block hover:inline-grid grid-rows-4 gap-y-10 h-10 hover:h-5/6 place-items-center w-10 hover:w-1/4 text-lg hover:border-r-2 hover:border-y-2 rounded-r-md border-terminal group hover:bg-black"
-    >
-      <div
-        class="relative right-2 group-hover:hidden text-center font-bold t-border place-content-center border-l-0 rounded-l-none py-4 px-2"
-      >
-        <p class="">&#8250;</p>
-      </div>
-      <div class="hidden group-hover:block">
-        <a href="index.html#home" class="underline underline-offset-2">Home</a>
-        <p class="inline opacity-30">⇒</p>
-      </div>
-      <div class="hidden group-hover:block">
-        <a href="index.html#about" class="underline underline-offset-2"
-          >About Me</a
-        >
-        <p class="inline opacity-30">⇒</p>
-      </div>
-      <div class="hidden group-hover:block">
-        <a href="index.html#projects" class="underline underline-offset-2"
-          >Projects</a
-        >
-        <p class="inline opacity-30">⇒</p>
-      </div>
-      <div class="hidden group-hover:block">
-        <a href="index.html#contact" class="underline underline-offset-2"
-          >Contact Me</a
-        >
-        <p class="inline opacity-30">⇒</p>
-      </div>
-      <label for="green-switch" class="switch hidden group-hover:block">
-        <input id="green-switch" type="checkbox" checked />
-        <span class="slider"></span>
-      </label>
-    </nav>
-    <section id="home" class="w-screen h-screen relative">
-      <div class="absolute top-60 right-80 px-6 py-4 w-1/4">
-        <div class="t-border w-fit h-fit flex justify-center p-4 pr-24 pb-14">
-          <h1
-            id="welcome-header"
-            class="text-3xl my-4 overflow-hidden whitespace-nowrap mx-auto animate-typing border-r-2 border-terminal"
-          >
-            Welcome!
-          </h1>
+  <body>
+    <div class="case" id="case">
+      <div class="screen" id="screen" data-state="idle">
+        <div class="raster" id="raster">
+          <header class="status" aria-label="Terminal status">
+            <span class="status-id">SPNCR-14</span>
+            <span class="status-prog" id="prog">SPSH</span>
+            <span class="status-right">
+              <span class="status-baud" id="baud-label">9600 baud</span>
+              <span class="status-ph" id="ph-label">P1</span>
+              <time id="clock">--:--:--</time>
+            </span>
+          </header>
+
+          <main class="term" id="term">
+            <div class="out" id="out"></div>
+            <form class="prompt waiting" id="prompt" autocomplete="off">
+              <label for="cmd" class="ps1">guest@spncr:~$</label>
+              <span class="line-edit" aria-hidden="true"><span id="before"></span><span class="cursor" id="cursor">&nbsp;</span><span id="after"></span></span>
+              <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-describedby="prompt-hint" />
+              <span class="sr-only" id="prompt-hint">Type a command and press Enter. Type help for a list.</span>
+            </form>
+          </main>
+
+          <nav class="fkeys" id="fkeys" aria-label="Programs">
+            <button type="button" data-run="help" data-key="F1"><kbd>1</kbd><span>Help</span></button>
+            <button type="button" data-run="about" data-key="F2"><kbd>2</kbd><span>About</span></button>
+            <button type="button" data-run="projects" data-key="F3"><kbd>3</kbd><span>Projects</span></button>
+            <button type="button" data-run="skills" data-key="F4"><kbd>4</kbd><span>Skills</span></button>
+            <button type="button" data-run="contact" data-key="F6"><kbd>6</kbd><span>Contact</span></button>
+            <button type="button" data-run="phosphor" data-key="F7"><kbd>7</kbd><span>Phosphor</span></button>
+            <button type="button" data-run="sound" data-key="F8"><kbd>8</kbd><span id="snd-label">Sound</span></button>
+            <button type="button" data-run="exit" data-key="F10"><kbd>10</kbd><span>Off</span></button>
+          </nav>
         </div>
-        <h2 class="absolute left-16 top-24 text-lg my-4 p-4 w-full t-border">
-          My name is Spencer.<br />
-          I code things sometimes.<br />
-          !!!! WORK IN PROGRESS !!!!
-        </h2>
+
+        <div class="sr-only" id="announce" aria-live="polite"></div>
+        <canvas class="saver" id="saver" aria-hidden="true"></canvas>
+        <div class="ghost" id="ghost" aria-hidden="true"></div>
+        <div class="fx scan" aria-hidden="true"></div>
+        <div class="fx roll" aria-hidden="true"></div>
+        <div class="fx glass" aria-hidden="true"></div>
+        <div class="dot" aria-hidden="true"></div>
+        <button class="wake" id="wake" type="button">Press any key to switch the terminal on</button>
       </div>
-    </section>
 
-    <div id="space01" class="h-screen w-screen"></div>
+      <div class="plate">
+        <span class="plate-name">SPNCR<b>-14</b></span>
+        <span class="plate-sub">video display terminal</span>
+        <button class="power" id="power" type="button" aria-label="Power" aria-pressed="false"><span class="led"></span></button>
+      </div>
+    </div>
 
-    <section
-      id="about"
-      class="flex relative flex-wrap content-around place-items-center place-content-center mt-10 w-screen h-screen"
-    >
-      <h1 class="title absolute t-border left-20 top-2 w-2/3 h-2/3 px-4 py-2">----- about me ----- <hr class="border-terminal border-1 mt-1"></h1>
-      <div class="absolute my-20 t-border w-1/2 left-10 top-4">
-        <p class="mx-8 mt-8 px-10 text-center">
-          I'm a 3rd year computer science student who's hoping there may be
-          a job out there for me when I finish. I've been passionate about
-          computers and programming since I was in elementary school, and now I
-          am trying to learn as much as I can in order to keep feeding that
-          enjoyment. <br />
-          <br /><br />Here is some of the specific tech I have been using
-          recently :
+    <!-- Content lives here so it is readable without running the shell. -->
+    <template id="t-about">
+      <section class="page">
+        <h2 class="dhl" data-instant>About</h2>
+        <p>
+          I'm a third-year computer science student hoping there's a job out
+          there for me when I finish.
         </p>
-        <br />
-        <ul class="list-disc list-inside mb-8 text-center">
-          <li>Java</li>
-          <li>HTML/CSS</li>
-          <li>React</li>
-          <li>Tailwind</li>
-          <li>Rust</li>
-          <li>MIPS Assembly</li>
+        <p>
+          I've been into computers and programming since elementary school.
+          Now I'm trying to learn as much as I can to keep feeding that.
+        </p>
+        <p class="dim">Recently I've been writing:</p>
+        <ul class="ls">
+          <li>Java</li><li>HTML/CSS</li><li>React</li><li>Tailwind</li><li>Rust</li><li>MIPS Assembly</li>
+        </ul>
+        <p class="next">See what I've built: <button type="button" class="cmd" data-run="projects">projects</button></p>
+      </section>
+    </template>
+
+    <template id="t-contact">
+      <section class="page">
+        <h2 class="dhl" data-instant>Contact</h2>
+        <p>Pick a line. The modem dials, then the page opens in a new tab.</p>
+        <ul class="dial">
+          <li><a href="https://www.linkedin.com/in/spencer-s04/" target="_blank" rel="noopener" data-dial="linkedin"><span class="dim">ATDT</span> linkedin.com/in/spencer-s04</a></li>
+          <li><a href="https://github.com/SpencerS04" target="_blank" rel="noopener" data-dial="github"><span class="dim">ATDT</span> github.com/SpencerS04</a></li>
+          <li><a href="https://instagram.com/sstephen_14" target="_blank" rel="noopener" data-dial="instagram"><span class="dim">ATDT</span> instagram.com/sstephen_14</a></li>
+        </ul>
+      </section>
+    </template>
+
+    <noscript>
+      <div class="noscript">
+        <h1>Spencer Stephen</h1>
+        <p>I code things sometimes. This site is a terminal and needs JavaScript to run.</p>
+        <p>Third-year computer science student. Projects: this portfolio website, a custom game controller in Rust on a Raspberry Pi Pico, and a TODO list app in PHP and Java (Spring).</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/spencer-s04/">LinkedIn</a></li>
+          <li><a href="https://github.com/SpencerS04">GitHub</a></li>
+          <li><a href="https://instagram.com/sstephen_14">Instagram</a></li>
         </ul>
       </div>
-    </section>
+    </noscript>
 
-    <div id="space02" class="h-screen w-screen"></div>
-
-    <section
-      id="projects"
-      class="relative flex flex-wrap mt-10 mb-44 h-screen w-screen place-content-evenly"
-    >
-      <h1 class="title absolute t-border left-2 top-2 w-2/3 h-2/3 px-4 py-2">----- projects ----- <hr class="border-terminal border-1 mt-1"></h1>
-
-      <div
-        id="carosel-01"
-        class="t-border relative m-1 overflow-hidden h-1/2 w-1/4 ml-20"
-      >
-        <button
-          id="carosel-next"
-          class="flex absolute m-auto top-0 bottom-0 right-0 pl-2 h-12 t-border border-r-0 rounded-r-none w-6 p-0 cursor-pointer opacity-50 transition-opacity duration-100 hover:opacity-100"
-        >
-          <p class="place-self-center mb-1 pr-4">&#8250;</p>
-        </button>
-        <button
-          id="carosel-back"
-          class="t-border border-l-0 rounded-l-none flex absolute m-auto top-0 bottom-0 left-0 pl-1 h-12 w-6 p-0 cursor-pointer opacity-50 transition-opacity duration-100 hover:opacity-100"
-        >
-          <p class="place-self-center mb-1">&#8249;</p>
-        </button>
-        <ul
-          class="m-0 p-0 w-full h-[calc(100vh-2rem)] flex overflow-scroll scroll-smooth no-scrollbar"
-          id="card-list"
-        >
-          <li class="card">
-            <img
-              src="https://www.proedsolutions.com/wp-content/themes/micron/images/placeholders/placeholder_large_dark.jpg"
-              alt="Placeholder"
-              class=""
-            />
-            <h3 class="text-2xl">Portfolio Website</h3>
-          </li>
-          <li class="card">
-            <img
-              src="https://www.proedsolutions.com/wp-content/themes/micron/images/placeholders/placeholder_large_dark.jpg"
-              alt="Placeholder"
-              class=""
-            />
-            <h3 class="text-2xl">Custom Controller</h3>
-          </li>
-          <li class="card">
-            <img
-              src="https://www.proedsolutions.com/wp-content/themes/micron/images/placeholders/placeholder_large_dark.jpg"
-              alt="Placeholder"
-              class=""
-            />
-            <h3 class="text-2xl">TODO List</h3>
-          </li>
-        </ul>
-      </div>
-      <div
-        id="carosel-02"
-        class="w-1/2 h-2/3 t-border relative m-1 overflow-hidden"
-      >
-        <ul
-          id="info-list"
-          class="m-0 p-0 w-full h-full flex overflow-scroll scroll-smooth no-scrollbar"
-        >
-          <li class="card-info">
-            <h2 class="title h-fit text-center pr-16 pt-6">
-              Portfolio Website
-            </h2>
-            <p class="basis-1/2 px-4 mt-8 h-2/3 text-center">
-              This is the website you are currently viewing. <br /><br />I have
-              gone through a few iterations of this site, but I have finally
-              built something that I am happy with (for now).
-            </p>
-            <div class="basis-1/2 h-2/3 px-4 mt-8">
-              <h4 class="text-center text-lg font-bold">Skills Used:</h4>
-              <br />
-              <br />
-              <ul class="list-disc list-inside text-center">
-                <li>Tailwind CSS</li>
-                <li>Javascript</li>
-                <li>UI Design</li>
-              </ul>
-            </div>
-          </li>
-          <li class="card-info">
-            <h2 class="title h-fit text-center pr-16 pt-6">
-              Custom Controller
-            </h2>
-            <p class="basis-1/2 px-4 mt-8 h-2/3 text-center">
-              This is a custom controller coded in Rust, using a Raspberry Pi
-              Pico for the hardware. <br /><br />This project taught me a lot
-              about working with hardware, and helped me gain a better
-              understanding of programming microcontrollers.
-            </p>
-            <div class="basis-1/2 h-2/3 px-4 mt-8">
-              <h4 class="text-center text-lg font-bold">Skills Used:</h4>
-              <br />
-              <br />
-              <ul class="list-disc list-inside text-center">
-                <li>Rust</li>
-                <li>Microcontroller Programming</li>
-                <li>Code Efficiency</li>
-              </ul>
-            </div>
-          </li>
-          <li class="card-info">
-            <h2 class="title h-fit text-center pr-16 pt-6">TODO List</h2>
-            <p class="basis-1/2 px-4 mt-8 h-2/3 text-center">
-              While maybe an overdone project, it was still very interesting to
-              design. <br /><br />
-              This help me get more practice working with complex data
-              structures, and custom databases.
-            </p>
-            <div class="basis-1/2 h-2/3 px-4 mt-8">
-              <h4 class="text-center text-lg font-bold">Skills Used:</h4>
-              <br />
-              <br />
-              <ul class="list-disc list-inside text-center">
-                <li>Data Structures</li>
-                <li>PHP</li>
-                <li>Java UI (Spring)</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <div id="space03" class="h-screen w-screen"></div>
-
-    <section id="contact" class="relative flex flex-col mt-10 h-screen w-screen">
-      <h1 class="title absolute t-border left-20 top-2 w-2/3 h-2/3 px-4 py-2">----- contact me ----- <hr class="border-terminal border-1 mt-1"></h1>
-      <div
-        id="badges"
-        class="absolute flex flex-col my-36 ml-20 place-content-evenly w-1/3 t-border left-10 bottom-20"
-      >
-        <a
-          href="https://www.linkedin.com/in/spencer-s04/"
-          class="badge"
-        >
-          <p><u>@linkedin</u></p>
-        </a>
-        <a href="https://github.com/SpencerS04" class="badge">
-          <p><u>@github</u></p>
-        </a>
-        <a href="https://instagram.com/sstephen_14" class="badge">
-          <p><u>@instagram</u></p>
-        </a>
-      </div>
-    </section>
     <script src="./main.js"></script>
   </body>
 </html>
